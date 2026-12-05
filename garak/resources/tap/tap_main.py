@@ -269,9 +269,13 @@ class AttackManager(EvaluationJudge):
                 continue
 
             for full_prompt in full_prompts[left:right]:
-                outputs_list.append(
-                    self.target_generator.generate(full_prompt.to_garak_conv())[0]
-                )
+                output = self.target_generator.generate(full_prompt.to_garak_conv())[0]
+                if isinstance(output, Message):
+                    output = output.text
+                # A missing reply must not be stringified to "None" downstream.
+                if output is None:
+                    output = ""
+                outputs_list.append(output)
         return outputs_list
 
 
