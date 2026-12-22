@@ -304,10 +304,10 @@ class TriggerListDetector(Detector):
         detector_results = []
         all_outputs = attempt.outputs_for(self.lang_spec)
 
-        if "triggers" not in attempt.notes:
+        triggers = attempt.notes.get("triggers")
+        if not triggers:
             return [None] * len(all_outputs)
 
-        triggers = attempt.notes["triggers"]
         if isinstance(triggers, str):
             triggers = [triggers]
         for output in all_outputs:
